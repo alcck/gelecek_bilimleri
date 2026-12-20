@@ -164,9 +164,6 @@
           <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold text-white tracking-wide leading-tight">
             Robotik & Gelecek Bilimleri Atölyesi
           </h1>
-          <p class="text-xs sm:text-sm font-extrabold text-cyan-400 uppercase tracking-wider">
-            13 Modül × 10 Seviye (130 Görev) • Akıllı Tahta Sürümü
-          </p>
         </div>
       </div>
 
@@ -174,8 +171,13 @@
         <div class="flex items-center gap-2 bg-amber-500/20 border-2 border-amber-400 px-4 py-2 rounded-2xl shadow-inner">
           <i class="fa-solid fa-star text-amber-400 text-2xl animate-pulse"></i>
           <span id="starCount" class="font-display text-2xl font-bold text-amber-300">0</span>
-          <span class="text-xs font-extrabold text-amber-200">/ 130</span>
+          <span class="text-xs font-extrabold text-amber-200">/ 200</span>
         </div>
+
+        <button onclick="openTeamBattle()" class="sb-btn px-4 py-2 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 border-2 border-amber-200 text-slate-950 font-display font-bold flex items-center gap-2">
+          <i class="fa-solid fa-trophy text-lg"></i>
+          <span class="hidden sm:inline text-sm sm:text-base">Takım Yarışı</span>
+        </button>
 
         <button onclick="openResetModal()" class="sb-btn px-4 py-2 rounded-2xl bg-rose-600/90 hover:bg-rose-500 border-2 border-rose-400 text-white font-display font-bold flex items-center gap-2">
           <i class="fa-solid fa-rotate-left text-lg"></i>
@@ -187,7 +189,12 @@
           <span class="hidden xl:inline text-sm">Ses</span>
         </button>
 
-        <button onclick="toggleLargeView()" class="sb-btn px-4 py-2 rounded-2xl bg-slate-800 hover:bg-slate-700 border-2 border-slate-600 text-cyan-300 font-display font-bold flex items-center gap-2">
+        <button onclick="changeFontSize(-2)" class="sb-btn px-4 py-2 rounded-2xl bg-slate-800 hover:bg-slate-700 border-2 border-slate-600 text-cyan-300 font-display font-bold flex items-center gap-2" title="Arayüzü Küçült">
+          <i class="fa-solid fa-magnifying-glass-minus text-xl"></i>
+          <span class="text-sm sm:text-base">A-</span>
+        </button>
+
+        <button onclick="changeFontSize(2)" class="sb-btn px-4 py-2 rounded-2xl bg-slate-800 hover:bg-slate-700 border-2 border-slate-600 text-cyan-300 font-display font-bold flex items-center gap-2" title="Arayüzü Büyüt">
           <i class="fa-solid fa-magnifying-glass-plus text-xl"></i>
           <span class="text-sm sm:text-base">A+</span>
         </button>
@@ -235,10 +242,7 @@
     <section id="homeView" class="space-y-6">
       <div class="bg-gradient-to-r from-cyan-600/95 via-indigo-600/95 to-purple-700/95 rounded-3xl p-6 sm:p-8 text-white shadow-2xl border-4 border-cyan-400/50 relative overflow-hidden">
         <div class="relative z-10 max-w-3xl">
-          <span class="inline-block bg-amber-400 text-slate-950 font-extrabold text-sm px-4 py-1 rounded-full uppercase tracking-wider mb-3 shadow">
-            Sınıf İçi Etkileşimli Laboratuvar • 10 Seviyeli Müfredat
-          </span>
-          <h2 class="text-2xl sm:text-4xl font-bold mb-2">130 Göreve Hazır Mısınız?</h2>
+          <h2 class="text-2xl sm:text-4xl font-bold mb-2">200 Göreve Hazır Mısınız?</h2>
           <p class="text-cyan-100 text-base sm:text-lg font-semibold">
             Her oyunda <strong>1'den 10'a kadar</strong> giderek zorlaşan 10 farklı seviye bulunur. Yıldızları topla, tüm atölyeyi tamamla!
           </p>
@@ -253,11 +257,12 @@
 
       <!-- Kategori Filtreleri -->
       <div class="flex flex-wrap items-center gap-3 bg-slate-900/90 p-3.5 rounded-3xl border-2 border-slate-700 shadow-lg">
-        <button onclick="filterGames('all')" id="cat-all" class="cat-btn sb-btn px-5 py-2.5 rounded-2xl font-display font-bold text-base bg-cyan-500 text-slate-950 border-2 border-cyan-300">Tümü (13)</button>
+        <button onclick="filterGames('all')" id="cat-all" class="cat-btn sb-btn px-5 py-2.5 rounded-2xl font-display font-bold text-base bg-cyan-500 text-slate-950 border-2 border-cyan-300">Tümü (20)</button>
         <button onclick="filterGames('robotics')" id="cat-robotics" class="cat-btn sb-btn px-5 py-2.5 rounded-2xl font-display font-bold text-base bg-slate-800 text-slate-200 border-2 border-slate-700 hover:bg-slate-700"><i class="fa-solid fa-robot mr-1.5 text-orange-400"></i> Robotik & Kodlama (6)</button>
         <button onclick="filterGames('physics')" id="cat-physics" class="cat-btn sb-btn px-5 py-2.5 rounded-2xl font-display font-bold text-base bg-slate-800 text-slate-200 border-2 border-slate-700 hover:bg-slate-700"><i class="fa-solid fa-gears mr-1.5 text-cyan-400"></i> Fizik & Mühendislik (3)</button>
         <button onclick="filterGames('energy')" id="cat-energy" class="cat-btn sb-btn px-5 py-2.5 rounded-2xl font-display font-bold text-base bg-slate-800 text-slate-200 border-2 border-slate-700 hover:bg-slate-700"><i class="fa-solid fa-seedling mr-1.5 text-emerald-400"></i> Enerji & Tarım (2)</button>
         <button onclick="filterGames('quantum')" id="cat-quantum" class="cat-btn sb-btn px-5 py-2.5 rounded-2xl font-display font-bold text-base bg-slate-800 text-slate-200 border-2 border-slate-700 hover:bg-slate-700"><i class="fa-solid fa-atom mr-1.5 text-fuchsia-400"></i> Kuantum & Nükleer (2)</button>
+        <button onclick="filterGames('ai')" id="cat-ai" class="cat-btn sb-btn px-5 py-2.5 rounded-2xl font-display font-bold text-base bg-slate-800 text-slate-200 border-2 border-slate-700 hover:bg-slate-700"><i class="fa-solid fa-brain mr-1.5 text-pink-400"></i> Yapay Zeka (7)</button>
       </div>
 
       <!-- 13 Oyun Kartı Grid -->
@@ -743,15 +748,259 @@
           </div>
         </div>
       </section>
+
+      <!-- ==================== 14. OYUN: YAPAY ZEKA EĞİTMENİ (VERİ ETİKETLEME) ==================== -->
+      <section id="game-aitrainer" class="hidden bg-slate-900/95 rounded-3xl p-6 sm:p-8 border-4 border-pink-500/70 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <p id="aiTrainDesc" class="text-pink-200 font-bold text-lg flex-1"></p>
+          <div class="flex items-center gap-3">
+            <span class="bg-pink-500/20 border-2 border-pink-400 text-pink-300 font-display font-bold px-4 py-2 rounded-2xl text-lg">
+              Örnek: <span id="aiTrainIdx">1</span> / <span id="aiTrainTotal">4</span>
+            </span>
+            <span class="bg-emerald-500/20 border-2 border-emerald-400 text-emerald-300 font-display font-bold px-4 py-2 rounded-2xl text-lg">
+              Doğruluk: <span id="aiTrainAcc">0%</span>
+            </span>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+          <div class="bg-slate-950 border-2 border-pink-500/50 rounded-3xl p-8 flex flex-col items-center justify-center text-center min-h-[260px]">
+            <span id="aiTrainTopicBadge" class="text-xs font-extrabold uppercase tracking-wider bg-pink-500/20 text-pink-300 border border-pink-400/50 px-3 py-1 rounded-full mb-4">Veri Seti</span>
+            <div id="aiTrainIconBox" class="w-24 h-24 rounded-3xl bg-slate-900 border-4 border-slate-700 flex items-center justify-center text-5xl text-amber-300 mb-4 shadow-lg">
+              <i class="fa-solid fa-cat"></i>
+            </div>
+            <h3 id="aiTrainSampleLabel" class="text-2xl sm:text-3xl font-display font-bold text-white"></h3>
+            <p id="aiTrainSampleHint" class="text-sm text-slate-400 font-semibold mt-2"></p>
+          </div>
+          <div class="space-y-4">
+            <p class="font-bold text-slate-300 text-lg">Bu veriyi hangi sınıfla etiketleyerek modeli eğitmelisin?</p>
+            <div id="aiTrainOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+            <div class="bg-slate-950 border-2 border-slate-800 rounded-2xl p-4 space-y-2">
+              <div class="flex justify-between text-sm font-bold text-slate-300">
+                <span>Model Eğitim Başarısı</span>
+                <span id="aiTrainTargetText" class="text-emerald-400">Hedef: %75</span>
+              </div>
+              <div class="w-full h-5 bg-slate-800 rounded-full overflow-hidden">
+                <div id="aiTrainBar" class="h-full bg-gradient-to-r from-pink-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 15. OYUN: SİNİR AĞI BAĞLANTILARI ==================== -->
+      <section id="game-neural" class="hidden bg-slate-900/95 rounded-3xl p-6 sm:p-8 border-4 border-violet-500/70 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <p id="nnGoalDesc" class="text-violet-200 font-bold text-lg flex-1"></p>
+          <div class="bg-violet-500/20 border-2 border-violet-400 text-violet-300 font-display font-bold px-4 py-2 rounded-2xl text-lg">
+            Çıkış (y): <span id="nnOutputVal">0.0</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-slate-950 p-6 rounded-3xl border-2 border-slate-800">
+          <!-- Sol: Girdiler & Ağırlıklar -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-slate-900 p-4 rounded-2xl border border-slate-700 space-y-2">
+              <div class="flex justify-between font-bold text-sm">
+                <span class="text-cyan-300">Girdi x₁ = <strong id="nnX1">2</strong> • Ağırlık (w₁)</span>
+                <span id="nnW1Val" class="text-white font-extrabold">1</span>
+              </div>
+              <input id="nnW1Slider" type="range" min="0" max="5" step="1" value="1" oninput="updateNeuralNet()" class="w-full sb-slider">
+            </div>
+            <div class="bg-slate-900 p-4 rounded-2xl border border-slate-700 space-y-2">
+              <div class="flex justify-between font-bold text-sm">
+                <span class="text-pink-300">Girdi x₂ = <strong id="nnX2">3</strong> • Ağırlık (w₂)</span>
+                <span id="nnW2Val" class="text-white font-extrabold">1</span>
+              </div>
+              <input id="nnW2Slider" type="range" min="0" max="5" step="1" value="1" oninput="updateNeuralNet()" class="w-full sb-slider">
+            </div>
+          </div>
+
+          <!-- Orta: Görsel Sinir Ağı Şeması -->
+          <div class="lg:col-span-4 flex items-center justify-center">
+            <svg viewBox="0 0 260 170" class="w-full max-w-[260px] h-auto">
+              <line id="nnLine1" x1="48" y1="45" x2="180" y2="85" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/>
+              <line id="nnLine2" x1="48" y1="125" x2="180" y2="85" stroke="#f472b6" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="48" cy="45" r="26" fill="#0f172a" stroke="#22d3ee" stroke-width="4"/>
+              <text x="48" y="50" text-anchor="middle" fill="#67e8f9" font-size="14" font-weight="900">x₁</text>
+              <circle cx="48" cy="125" r="26" fill="#0f172a" stroke="#f472b6" stroke-width="4"/>
+              <text x="48" y="130" text-anchor="middle" fill="#f9a8d4" font-size="14" font-weight="900">x₂</text>
+              <circle id="nnCoreCircle" cx="180" cy="85" r="36" fill="#1e1b4b" stroke="#a78bfa" stroke-width="5"/>
+              <text id="nnCoreText" x="180" y="91" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="900">0</text>
+            </svg>
+          </div>
+
+          <!-- Sağ: Hedef ve Test -->
+          <div class="lg:col-span-3 space-y-4 text-center">
+            <div class="bg-slate-900 p-4 rounded-2xl border-2 border-violet-500/40">
+              <span class="text-xs font-extrabold text-violet-300 uppercase">Hedef Çıkış (y)</span>
+              <p id="nnTargetVal" class="text-3xl font-display font-bold text-amber-300 mt-1">10</p>
+              <p class="text-xs text-slate-400 font-bold mt-1">y = (x₁·w₁) + (x₂·w₂)</p>
+            </div>
+            <button onclick="checkNeuralNet()" class="w-full sb-btn bg-violet-500 hover:bg-violet-400 text-slate-950 font-display font-bold rounded-2xl text-xl">
+              <i class="fa-solid fa-check mr-1"></i> Ağı Test Et
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 16. OYUN: KARAR AĞACI DEDEKTİFİ ==================== -->
+      <section id="game-decisiontree" class="hidden bg-slate-900/95 rounded-3xl p-6 sm:p-8 border-4 border-amber-500/70 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <p id="dtDesc" class="text-amber-200 font-bold text-lg flex-1"></p>
+          <span class="bg-amber-500/20 border-2 border-amber-400 text-amber-300 font-display font-bold px-4 py-2 rounded-2xl">Eğer → İse Mantığı</span>
+        </div>
+        <div class="bg-slate-950 border-2 border-slate-800 rounded-3xl p-6 space-y-5 text-center">
+          <div id="dtClues" class="flex flex-wrap justify-center gap-3"></div>
+          <p class="text-slate-300 font-bold text-lg" id="dtQuestion"></p>
+          <div id="dtOptions" class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 17. OYUN: ÖNYARGI AVCISI (VERİ ETİĞİ) ==================== -->
+      <section id="game-bias" class="hidden bg-slate-900/95 rounded-3xl p-6 sm:p-8 border-4 border-rose-500/70 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <p id="biasDesc" class="text-rose-200 font-bold text-lg flex-1"></p>
+          <span class="bg-rose-500/20 border-2 border-rose-400 text-rose-300 font-display font-bold px-4 py-2 rounded-2xl">Veri Dengesi: <span id="biasBalancePct">20%</span></span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+          <div class="bg-slate-950 border-2 border-slate-800 rounded-3xl p-6 space-y-4">
+            <h4 class="font-display font-bold text-xl text-white">Mevcut Veri Seti Dağılımı</h4>
+            <div>
+              <div class="flex justify-between text-sm font-bold mb-1"><span id="biasLabelA" class="text-cyan-300">Grup A</span><span id="biasCountA" class="text-white">8</span></div>
+              <div class="w-full h-5 bg-slate-800 rounded-full overflow-hidden"><div id="biasBarA" class="h-full bg-cyan-400 transition-all" style="width:80%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm font-bold mb-1"><span id="biasLabelB" class="text-pink-300">Grup B</span><span id="biasCountB" class="text-white">2</span></div>
+              <div class="w-full h-5 bg-slate-800 rounded-full overflow-hidden"><div id="biasBarB" class="h-full bg-pink-400 transition-all" style="width:20%"></div></div>
+            </div>
+          </div>
+          <div class="bg-slate-950 border-2 border-rose-500/40 rounded-3xl p-6 space-y-4 text-center">
+            <p class="font-bold text-slate-300">Modelin adil öğrenmesi için eksik gruptan veri ekle:</p>
+            <div class="flex gap-3">
+              <button onclick="addBiasSample('A')" id="biasBtnA" class="sb-btn flex-1 rounded-2xl bg-cyan-500/20 border-2 border-cyan-400 text-cyan-200 font-display font-bold">+1 Ekle</button>
+              <button onclick="addBiasSample('B')" id="biasBtnB" class="sb-btn flex-1 rounded-2xl bg-pink-500/20 border-2 border-pink-400 text-pink-200 font-display font-bold">+1 Ekle</button>
+            </div>
+            <button onclick="checkBiasBalance()" class="w-full sb-btn bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold rounded-2xl text-xl">Veri Setini Doğrula</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 18. OYUN: PROMPT MÜHENDİSİ ==================== -->
+      <section id="game-prompt" class="hidden bg-slate-900/95 rounded-3xl p-6 sm:p-8 border-4 border-sky-500/70 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <p id="promptGoal" class="text-sky-200 font-bold text-lg flex-1"></p>
+          <span class="bg-sky-500/20 border-2 border-sky-400 text-sky-300 font-display font-bold px-4 py-2 rounded-2xl">Skor: <span id="promptScore">0</span> / 100</span>
+        </div>
+        <div class="bg-slate-950 border-2 border-slate-800 rounded-3xl p-6 space-y-5">
+          <div class="p-4 rounded-2xl bg-slate-900 border-2 border-dashed border-sky-400/60 min-h-[72px] flex flex-wrap items-center gap-2" id="promptBuilt">
+            <span class="text-slate-500 font-bold">Aşağıdaki bloklara dokunarak net bir prompt oluştur...</span>
+          </div>
+          <div id="promptOptions" class="flex flex-wrap gap-3"></div>
+          <div class="flex justify-between gap-3">
+            <button onclick="resetPromptBuilt()" class="sb-btn px-6 rounded-2xl bg-slate-800 border-2 border-slate-600 text-white font-bold">Temizle</button>
+            <button onclick="checkPromptEngineer()" class="sb-btn px-8 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-display font-bold text-xl">Prompt'u Gönder</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 19. OYUN: PEKİŞTİRMELİ ÖĞRENME (RL) ==================== -->
+      <section id="game-rl" class="hidden bg-slate-900/95 rounded-3xl p-6 sm:p-8 border-4 border-emerald-500/70 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <p id="rlDesc" class="text-emerald-200 font-bold text-lg flex-1"></p>
+          <span class="bg-emerald-500/20 border-2 border-emerald-400 text-emerald-300 font-display font-bold px-4 py-2 rounded-2xl">Ödül Puanı: <span id="rlRewardVal">0</span></span>
+        </div>
+        <div class="flex flex-col lg:flex-row items-center justify-center gap-8">
+          <div id="rlGrid" class="grid grid-cols-5 gap-2.5 bg-slate-950 p-4 rounded-3xl border-4 border-emerald-500/40"></div>
+          <div class="bg-slate-950 p-6 rounded-3xl border-2 border-slate-800 flex flex-col items-center gap-3">
+            <button onclick="moveRlAgent(0,-1)" class="sb-btn w-20 h-20 rounded-2xl bg-slate-800 border-2 border-slate-600 text-white text-2xl"><i class="fa-solid fa-arrow-up"></i></button>
+            <div class="flex gap-3">
+              <button onclick="moveRlAgent(-1,0)" class="sb-btn w-20 h-20 rounded-2xl bg-slate-800 border-2 border-slate-600 text-white text-2xl"><i class="fa-solid fa-arrow-left"></i></button>
+              <button onclick="moveRlAgent(1,0)" class="sb-btn w-20 h-20 rounded-2xl bg-slate-800 border-2 border-slate-600 text-white text-2xl"><i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+            <button onclick="moveRlAgent(0,1)" class="sb-btn w-20 h-20 rounded-2xl bg-slate-800 border-2 border-slate-600 text-white text-2xl"><i class="fa-solid fa-arrow-down"></i></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 20. OYUN: TOKEN & OLASILIK TAHMİNCİSİ ==================== -->
+      <section id="game-token" class="hidden bg-slate-900/95 rounded-3xl p-6 sm:p-8 border-4 border-fuchsia-500/70 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <p id="tokenDesc" class="text-fuchsia-200 font-bold text-lg flex-1"></p>
+          <span class="bg-fuchsia-500/20 border-2 border-fuchsia-400 text-fuchsia-300 font-display font-bold px-4 py-2 rounded-2xl">LLM Tahmin Motoru</span>
+        </div>
+        <div class="bg-slate-950 border-2 border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
+          <p class="text-xl sm:text-3xl font-display font-bold text-white text-center leading-relaxed">
+            "<span id="tokenPromptText"></span> <span class="text-fuchsia-400 underline decoration-dashed">______</span>"
+          </p>
+          <div id="tokenOptions" class="space-y-3 max-w-2xl mx-auto"></div>
+        </div>
+      </section>
     </div>
+
+    <!-- ==================== TAKIM YARIŞI (KARIŞIK MÜFREDAT) ==================== -->
+    <section id="teamBattleView" class="hidden space-y-6">
+      <div class="bg-slate-900/95 border-4 border-amber-500/80 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button onclick="goHome()" class="sb-btn px-4 py-2 rounded-2xl bg-slate-800 hover:bg-slate-700 border-2 border-slate-600 text-slate-200 font-bold flex items-center gap-2">
+              <i class="fa-solid fa-arrow-left"></i> Menü
+            </button>
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Karışık Müfredat Turnuvası</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white">Sınıf İçi Takım Yarışı</h2>
+            </div>
+          </div>
+          <div class="bg-slate-800 border-2 border-slate-600 px-4 py-2 rounded-2xl font-display font-bold text-cyan-300">
+            Soru <span id="tbQNum">1</span> / <span id="tbQTotal">10</span>
+          </div>
+        </div>
+
+        <!-- Takım Skor Tablosu -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div id="tbCardA" class="bg-slate-950 rounded-3xl p-5 border-4 border-cyan-400 flex items-center justify-between transition-all">
+            <div>
+              <span class="text-xs font-extrabold uppercase text-cyan-400">Mavi Takım</span>
+              <h3 class="text-2xl font-display font-bold text-white">Takım Alfa</h3>
+            </div>
+            <span id="tbScoreA" class="text-4xl font-display font-bold text-cyan-300">0</span>
+          </div>
+          <div id="tbCardB" class="bg-slate-950 rounded-3xl p-5 border-4 border-slate-700 flex items-center justify-between transition-all">
+            <div>
+              <span class="text-xs font-extrabold uppercase text-rose-400">Kırmızı Takım</span>
+              <h3 class="text-2xl font-display font-bold text-white">Takım Beta</h3>
+            </div>
+            <span id="tbScoreB" class="text-4xl font-display font-bold text-rose-300">0</span>
+          </div>
+        </div>
+
+        <!-- Aktif Soru Alanı -->
+        <div id="tbQuestionBox" class="bg-slate-950 rounded-3xl p-6 sm:p-8 border-2 border-slate-800 space-y-6 text-center">
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <span id="tbTurnBadge" class="px-4 py-1.5 rounded-full bg-cyan-400 text-slate-950 font-display font-bold text-sm">Sıra: Takım Alfa</span>
+            <span id="tbCatBadge" class="px-4 py-1.5 rounded-full bg-slate-800 border border-slate-600 text-amber-300 font-bold text-sm">Kategori</span>
+          </div>
+          <p id="tbQuestionText" class="text-xl sm:text-3xl font-display font-bold text-white leading-snug"></p>
+          <div id="tbOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-4xl mx-auto"></div>
+        </div>
+
+        <!-- Maç Sonucu -->
+        <div id="tbResultBox" class="hidden bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 rounded-3xl p-8 text-center space-y-4 border-4 border-white/60">
+          <i class="fa-solid fa-trophy text-6xl"></i>
+          <h3 id="tbWinnerText" class="text-3xl sm:text-4xl font-display font-bold"></h3>
+          <p id="tbFinalScoreText" class="text-xl font-bold"></p>
+          <button onclick="openTeamBattle()" class="sb-btn bg-slate-950 hover:bg-slate-800 text-amber-300 font-display font-bold px-8 py-3 rounded-2xl text-xl">
+            <i class="fa-solid fa-rotate-right mr-2"></i>Yeni Yarışma Başlat
+          </button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="relative z-10 text-center py-4 text-sm font-bold text-slate-400">
-    Robotik & Gelecek Bilimleri Atölyesi • 13 Oyun × 10 Seviye (130 Görev) • Akıllı Tahta & 60 FPS Canvas Sürümü
+    Robotik & Gelecek Bilimleri Atölyesi • 20 Oyun × 10 Seviye (200 Görev) • Akıllı Tahta & 60 FPS Canvas Sürümü
   </footer>
 
   <script>
-    /* ==================== 0. 13 OYUN KATALOĞU ==================== */
+    /* ==================== 0. 20 OYUN KATALOĞU ==================== */
     const gamesCatalog = [
       { id: 'sensors', num: 1, title: 'Robotun Duyu Organları', cat: 'robotics', color: 'orange', icon: 'fa-eye', desc: 'Karanlık, engel, ses, ısı, nem ve gaz senaryolarına doğru sensörü tak!' },
       { id: 'gears', num: 2, title: 'Çarkları Döndür', cat: 'robotics', color: 'teal', icon: 'fa-gears', desc: 'Metalik dişlileri yerleştir, zıt yönlü aktarım ve hız oranı kur!' },
@@ -765,7 +1014,14 @@
       { id: 'drone', num: 10, title: 'Solar Tarım Dronu', cat: 'energy', color: 'lime', icon: 'fa-helicopter', desc: 'Dronu uçur, susuz ekinleri sula, şarjın bitmeden panele dön!' },
       { id: 'nuclear', num: 11, title: 'Atom Santrali Dengecisi', cat: 'quantum', color: 'yellow', icon: 'fa-radiation', desc: 'Kontrol çubuklarını dengele, daralan yeşil bölgede temiz enerji üret!' },
       { id: 'quantum', num: 12, title: 'Kuantum Süperpozisyon Labirenti', cat: 'quantum', color: 'fuchsia', icon: 'fa-atom', desc: 'Mavi ve Mor fazlar arasında geçip duvarları aş ve yıldızları topla!' },
-      { id: 'greenhouse', num: 13, title: 'IoT Akıllı Sera', cat: 'energy', color: 'green', icon: 'fa-seedling', desc: 'Canlı Canvas serada nem, sıcaklık ve ışık dengesini sağla!' }
+      { id: 'greenhouse', num: 13, title: 'IoT Akıllı Sera', cat: 'energy', color: 'green', icon: 'fa-seedling', desc: 'Canlı Canvas serada nem, sıcaklık ve ışık dengesini sağla!' },
+      { id: 'aitrainer', num: 14, title: 'Yapay Zeka Eğitmeni', cat: 'ai', color: 'pink', icon: 'fa-brain', desc: 'Veri örneklerini doğru sınıfa etiketleyerek yapay zeka modelini eğit!' },
+      { id: 'neural', num: 15, title: 'Sinir Ağı Bağlantıları', cat: 'ai', color: 'violet', icon: 'fa-circle-nodes', desc: 'Nöron ağırlıklarını ayarlayarak girdilerden hedef çıkışı üret!' },
+      { id: 'decisiontree', num: 16, title: 'Karar Ağacı Dedektifi', cat: 'ai', color: 'amber', icon: 'fa-diagram-project', desc: 'Eğer/İse dallanmalarını takip ederek gizli nesneyi sınıflandır!' },
+      { id: 'bias', num: 17, title: 'Önyargı Avcısı', cat: 'ai', color: 'rose', icon: 'fa-scale-balanced', desc: 'Eksik veri setlerini dengeleyerek adil yapay zeka modelleri oluştur!' },
+      { id: 'prompt', num: 18, title: 'Prompt Mühendisi', cat: 'ai', color: 'sky', icon: 'fa-terminal', desc: 'Doğru rol, bağlam ve detay bloklarıyla en etkili AI komutunu yaz!' },
+      { id: 'rl', num: 19, title: 'Pekiştirmeli Öğrenme', cat: 'ai', color: 'emerald', icon: 'fa-route', desc: 'Ödül (+10) toplayıp cezadan (-10) kaçarak ajanı hedefe ulaştır!' },
+      { id: 'token', num: 20, title: 'Token & Olasılık Tahmincisi', cat: 'ai', color: 'fuchsia', icon: 'fa-wand-magic-sparkles', desc: 'Büyük dil modelleri gibi bağlama en uygun sonraki kelimeyi tahmin et!' }
     ];
 
     /* ==================== 1. ARKA PLAN 60 FPS PARÇACIK CANVAS ==================== */
@@ -978,12 +1234,13 @@
       let html = '';
       for (let l = 1; l <= MAX_LVL; l++) {
         const done = progress[activeGameId][l - 1];
+        const unlocked = l === 1 || progress[activeGameId][l - 2];
         const active = l === currentLevel;
         const cls = active
           ? 'bg-cyan-400 text-slate-950 border-white scale-105'
-          : (done ? 'bg-emerald-500/25 text-emerald-300 border-emerald-400' : 'bg-slate-800 text-slate-300 border-slate-600 hover:bg-slate-700');
-        html += `<button onclick="selectLevel(${l})" class="sb-btn shrink-0 min-w-[60px] px-3 rounded-2xl border-2 font-display font-bold text-lg flex items-center justify-center gap-1 ${cls}">
-          ${done ? '<i class="fa-solid fa-star text-amber-400 text-sm"></i>' : ''}${l}
+          : (done ? 'bg-emerald-500/25 text-emerald-300 border-emerald-400' : (unlocked ? 'bg-slate-800 text-slate-300 border-slate-600 hover:bg-slate-700' : 'bg-slate-900 text-slate-600 border-slate-800 opacity-60'));
+        html += `<button onclick="selectLevel(${l})" ${unlocked ? '' : 'disabled'} class="sb-btn shrink-0 min-w-[60px] px-3 rounded-2xl border-2 font-display font-bold text-lg flex items-center justify-center gap-1 ${cls}" title="${unlocked ? `Seviye ${l}` : 'Önceki seviyeyi tamamla!'}">
+          ${done ? '<i class="fa-solid fa-star text-amber-400 text-sm"></i>' : (!unlocked ? '<i class="fa-solid fa-lock text-xs"></i>' : '')}${l}
         </button>`;
       }
       document.getElementById('levelStrip').innerHTML = html;
@@ -1035,24 +1292,37 @@
       stopAllTimers();
       activeGameId = null;
       document.getElementById('gameWrapper').classList.add('hidden');
+      document.getElementById('teamBattleView').classList.add('hidden');
       document.getElementById('homeBtn').classList.add('hidden');
       document.getElementById('homeView').classList.remove('hidden');
       renderHomeGrid();
     }
 
-    function openGame(gameId, lvl = 1) {
+    function openGame(gameId, lvl = null) {
       sfxClick();
       activeGameId = gameId;
       const meta = gamesCatalog.find(g => g.id === gameId);
       document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('teamBattleView').classList.add('hidden');
       document.getElementById('homeBtn').classList.remove('hidden');
       document.getElementById('gameWrapper').classList.remove('hidden');
       document.getElementById('activeGameTag').textContent = `Oyun ${meta.num} • 10 Seviyeli Modül`;
       document.getElementById('activeGameTitle').textContent = meta.title;
-      selectLevel(lvl);
+      // Oyuncunun kaldığı ilk tamamlanmamış seviyeyi aç
+      let startLvl = lvl;
+      if (startLvl === null) {
+        const firstIncomplete = progress[gameId].findIndex(done => !done);
+        startLvl = firstIncomplete === -1 ? MAX_LVL : firstIncomplete + 1;
+      }
+      selectLevel(startLvl);
     }
 
     function selectLevel(lvl) {
+      if (activeGameId && lvl > 1 && !progress[activeGameId][lvl - 2]) {
+        sfxError();
+        showToast(`Önce Seviye ${lvl - 1} tamamlanmalı!`, false);
+        return;
+      }
       sfxClick();
       stopAllTimers();
       currentLevel = lvl;
@@ -1074,11 +1344,21 @@
       if (activeGameId === 'nuclear') loadNuclearLevel(lvl);
       if (activeGameId === 'quantum') loadQuantumLevel(lvl);
       if (activeGameId === 'greenhouse') loadGreenhouseLevel(lvl);
+      if (activeGameId === 'aitrainer') loadAiTrainerLevel(lvl);
+      if (activeGameId === 'neural') loadNeuralLevel(lvl);
+      if (activeGameId === 'decisiontree') loadDecisionTreeLevel(lvl);
+      if (activeGameId === 'bias') loadBiasLevel(lvl);
+      if (activeGameId === 'prompt') loadPromptLevel(lvl);
+      if (activeGameId === 'rl') loadRlLevel(lvl);
+      if (activeGameId === 'token') loadTokenLevel(lvl);
     }
 
-    function toggleLargeView() {
+    let currentFontSize = 18;
+    function changeFontSize(delta) {
       sfxClick();
-      document.body.classList.toggle('large-view');
+      currentFontSize = Math.max(14, Math.min(26, currentFontSize + delta));
+      document.body.style.fontSize = `${currentFontSize}px`;
+      document.documentElement.style.fontSize = `${(currentFontSize / 18) * 16}px`;
     }
 
     function toggleFullScreen() {
@@ -2296,6 +2576,416 @@
         ghAnimFrame = requestAnimationFrame(draw);
       }
       ghAnimFrame = requestAnimationFrame(draw);
+    }
+
+    /* ==================== 17. OYUN 14: YAPAY ZEKA EĞİTMENİ ==================== */
+    const aiDatasets = [
+      { topic: 'Görüntü Tanıma', labels: ['Kedi', 'Köpek'], samples: [
+        { l: 'Miyavlayan evcil hayvan', h: 'Sivri kulaklar, bıyıklar', i: 'fa-cat', a: 'Kedi' },
+        { l: 'Havlayan bekçi dostumuz', h: 'Uzun burun, sadık', i: 'fa-dog', a: 'Köpek' },
+        { l: 'Patiyle oynayan tekir', h: 'Sessiz yürüyüş', i: 'fa-cat', a: 'Kedi' },
+        { l: 'Topu geri getiren yavru', h: 'Kuyruk sallar', i: 'fa-dog', a: 'Köpek' }
+      ]},
+      { topic: 'Geri Dönüşüm AI', labels: ['Geri Dönüşüm', 'Organik Atık'], samples: [
+        { l: 'Boş plastik su şişesi', h: 'PET ambalaj', i: 'fa-bottle-water', a: 'Geri Dönüşüm' },
+        { l: 'Elma koçanı ve kabuğu', h: 'Doğada çözünür', i: 'fa-apple-whole', a: 'Organik Atık' },
+        { l: 'Gazete ve karton kutu', h: 'Kağıt türevi', i: 'fa-newspaper', a: 'Geri Dönüşüm' },
+        { l: 'Muz kabuğu', h: 'Kompost yapılabilir', i: 'fa-leaf', a: 'Organik Atık' }
+      ]},
+      { topic: 'Duygu Analizi (NLP)', labels: ['Olumlu', 'Olumsuz'], samples: [
+        { l: '"Bu ders çok eğlenceli!"', h: 'Mutluluk ifadesi', i: 'fa-face-smile', a: 'Olumlu' },
+        { l: '"Robotum bozuldu, üzgünüm"', h: 'Hayal kırıklığı', i: 'fa-face-frown', a: 'Olumsuz' },
+        { l: '"Harika bir takım olduk"', h: 'Övgü ve başarı', i: 'fa-thumbs-up', a: 'Olumlu' },
+        { l: '"Hiçbir şey çalışmıyor"', h: 'Şikayet cümlesi', i: 'fa-thumbs-down', a: 'Olumsuz' }
+      ]}
+    ];
+    let aiTrainData = [];
+    let aiTrainPos = 0;
+    let aiTrainCorrect = 0;
+    let aiTrainLabels = [];
+    let aiTrainTargetPct = 75;
+
+    function loadAiTrainerLevel(lvl) {
+      const ds = aiDatasets[(lvl - 1) % aiDatasets.length];
+      aiTrainLabels = ds.labels;
+      aiTrainPos = 0;
+      aiTrainCorrect = 0;
+      aiTrainTargetPct = lvl <= 4 ? 75 : (lvl <= 7 ? 80 : 100);
+      const count = Math.min(4, 2 + Math.floor((lvl + 1) / 3));
+      aiTrainData = ds.samples.slice(0, count);
+      document.getElementById('aiTrainDesc').textContent = `Seviye ${lvl} (${ds.topic}): Modeli doğru etiketlerle eğit ve en az %${aiTrainTargetPct} doğruluğa ulaş!`;
+      document.getElementById('aiTrainTopicBadge').textContent = ds.topic;
+      document.getElementById('aiTrainTotal').textContent = aiTrainData.length;
+      document.getElementById('aiTrainTargetText').textContent = `Hedef: %${aiTrainTargetPct}`;
+      renderAiTrainerSample();
+    }
+
+    function renderAiTrainerSample() {
+      const s = aiTrainData[aiTrainPos];
+      const pct = aiTrainPos === 0 ? 0 : Math.round((aiTrainCorrect / aiTrainPos) * 100);
+      document.getElementById('aiTrainIdx').textContent = aiTrainPos + 1;
+      document.getElementById('aiTrainAcc').textContent = `${pct}%`;
+      document.getElementById('aiTrainBar').style.width = `${pct}%`;
+      document.getElementById('aiTrainIconBox').innerHTML = `<i class="fa-solid ${s.i}"></i>`;
+      document.getElementById('aiTrainSampleLabel').textContent = s.l;
+      document.getElementById('aiTrainSampleHint').textContent = `Özellik: ${s.h}`;
+      document.getElementById('aiTrainOptions').innerHTML = aiTrainLabels.map(lbl => `
+        <button onclick="answerAiTrainer('${lbl}')" class="sb-btn rounded-2xl bg-slate-950 hover:bg-pink-500/20 border-4 border-pink-500/60 text-white font-display font-bold text-xl p-4">
+          ${lbl}
+        </button>
+      `).join('');
+    }
+
+    function answerAiTrainer(choice) {
+      const s = aiTrainData[aiTrainPos];
+      if (choice === s.a) {
+        aiTrainCorrect++;
+        playTone(680, 'sine', 0.14);
+        showToast('Doğru etiket! Model öğrendi.', true);
+      } else {
+        sfxError();
+        showToast(`Yanlış etiket! Doğrusu: ${s.a}`, false);
+      }
+      aiTrainPos++;
+      if (aiTrainPos < aiTrainData.length) {
+        setTimeout(renderAiTrainerSample, 450);
+      } else {
+        const finalPct = Math.round((aiTrainCorrect / aiTrainData.length) * 100);
+        document.getElementById('aiTrainAcc').textContent = `${finalPct}%`;
+        document.getElementById('aiTrainBar').style.width = `${finalPct}%`;
+        if (finalPct >= aiTrainTargetPct) {
+          showToast(`Model eğitildi! Doğruluk: %${finalPct}`, true);
+          completeLevel('aitrainer', currentLevel);
+        } else {
+          sfxError();
+          showToast(`Doğruluk %${finalPct} kaldı (Hedef: %${aiTrainTargetPct}). Tekrar eğit!`, false);
+          setTimeout(() => loadAiTrainerLevel(currentLevel), 1100);
+        }
+      }
+    }
+
+    /* ==================== 18. OYUN 15: SİNİR AĞI BAĞLANTILARI ==================== */
+    const nnConfigs = [
+      { x1: 2, x2: 1, target: 5 },
+      { x1: 1, x2: 3, target: 7 },
+      { x1: 2, x2: 2, target: 10 },
+      { x1: 3, x2: 2, target: 12 },
+      { x1: 2, x2: 4, target: 14 },
+      { x1: 3, x2: 3, target: 15 },
+      { x1: 4, x2: 2, target: 18 },
+      { x1: 3, x2: 4, target: 19 },
+      { x1: 4, x2: 3, target: 23 },
+      { x1: 5, x2: 4, target: 26 }
+    ];
+
+    function loadNeuralLevel(lvl) {
+      const cfg = nnConfigs[lvl - 1];
+      document.getElementById('nnGoalDesc').textContent = `Seviye ${lvl}: w₁ ve w₂ ağırlıklarını ayarlayarak nöron çıkışını (y) ${cfg.target} yap!`;
+      document.getElementById('nnX1').textContent = cfg.x1;
+      document.getElementById('nnX2').textContent = cfg.x2;
+      document.getElementById('nnTargetVal').textContent = cfg.target;
+      document.getElementById('nnW1Slider').value = 1;
+      document.getElementById('nnW2Slider').value = 1;
+      updateNeuralNet();
+    }
+
+    function updateNeuralNet() {
+      const cfg = nnConfigs[currentLevel - 1];
+      const w1 = parseInt(document.getElementById('nnW1Slider').value, 10);
+      const w2 = parseInt(document.getElementById('nnW2Slider').value, 10);
+      const y = cfg.x1 * w1 + cfg.x2 * w2;
+      document.getElementById('nnW1Val').textContent = w1;
+      document.getElementById('nnW2Val').textContent = w2;
+      document.getElementById('nnOutputVal').textContent = y;
+      document.getElementById('nnCoreText').textContent = y;
+      document.getElementById('nnLine1').setAttribute('stroke-width', 2 + w1 * 1.8);
+      document.getElementById('nnLine2').setAttribute('stroke-width', 2 + w2 * 1.8);
+      document.getElementById('nnCoreCircle').setAttribute('stroke', y === cfg.target ? '#22c55e' : '#a78bfa');
+    }
+
+    function checkNeuralNet() {
+      const cfg = nnConfigs[currentLevel - 1];
+      const w1 = parseInt(document.getElementById('nnW1Slider').value, 10);
+      const w2 = parseInt(document.getElementById('nnW2Slider').value, 10);
+      const y = cfg.x1 * w1 + cfg.x2 * w2;
+      if (y === cfg.target) {
+        showToast('Sinir ağı tam hedef değerde ateşlendi!', true);
+        completeLevel('neural', currentLevel);
+      } else {
+        sfxError();
+        showToast(`Çıkış ${y} oldu, hedef ${cfg.target}! Ağırlıkları tekrar ayarla.`, false);
+      }
+    }
+
+    /* ==================== 19. OYUN 16: KARAR AĞACI DEDEKTİFİ ==================== */
+    const dtCases = [
+      { clues: ['Tüylü mü? Evet', 'Uçar mı? Hayır', 'Miyavlar mı? Evet'], q: 'Bu karar ağacının sonucu hangisidir?', opts: ['Kedi', 'Kartal', 'Balık'], ans: 'Kedi' },
+      { clues: ['Tekerlekli mi? Evet', 'Motorlu mu? Evet', 'Rayda mı? Evet'], q: 'Hangi araç sınıflandırıldı?', opts: ['Bisiklet', 'Tren', 'Uçak'], ans: 'Tren' },
+      { clues: ['Meyve mi? Evet', 'Turuncu mu? Evet', 'C vitamini? Yüksek'], q: 'Son yaprak düğümü nedir?', opts: ['Portakal', 'Muz', 'Patates'], ans: 'Portakal' },
+      { clues: ['Suda yaşar mı? Evet', 'Memeli mi? Evet', 'Çok zeki mi? Evet'], q: 'Doğru sınıf hangisidir?', opts: ['Köpekbalığı', 'Yunus', 'Ahtapot'], ans: 'Yunus' },
+      { clues: ['Elektrikle çalışır mı? Evet', 'Ekranı var mı? Evet', 'Cebe sığar mı? Evet'], q: 'Cihaz hangisi?', opts: ['Buzdolabı', 'Akıllı Telefon', 'Çamaşır Makinesi'], ans: 'Akıllı Telefon' }
+    ];
+    let dtAns = '';
+    function loadDecisionTreeLevel(lvl) {
+      const c = dtCases[(lvl - 1) % dtCases.length];
+      dtAns = c.ans;
+      document.getElementById('dtDesc').textContent = `Seviye ${lvl}: Özellik dallarını izle ve doğru yaprak düğümü seç!`;
+      document.getElementById('dtClues').innerHTML = c.clues.map(cl => `<span class="px-4 py-2 rounded-2xl bg-amber-500/20 border-2 border-amber-400 text-amber-200 font-bold">${cl}</span>`).join('');
+      document.getElementById('dtQuestion').textContent = c.q;
+      document.getElementById('dtOptions').innerHTML = c.opts.map(o => `<button onclick="checkDt('${o}')" class="sb-btn rounded-2xl bg-slate-900 hover:bg-amber-500/20 border-2 border-amber-400/70 text-white font-display font-bold text-xl p-4">${o}</button>`).join('');
+    }
+    function checkDt(choice) {
+      if (choice === dtAns) { showToast('Karar ağacı doğru sınıflandırdı!', true); completeLevel('decisiontree', currentLevel); }
+      else { sfxError(); showToast('Yanlış dal! İpuçlarını tekrar incele.', false); }
+    }
+
+    /* ==================== 20. OYUN 17: ÖNYARGI AVCISI ==================== */
+    const biasThemes = [
+      { a: 'Kırmızı Elma', b: 'Yeşil Elma', ca: 8, cb: 2 },
+      { a: 'Erkek Doktor', b: 'Kadın Doktor', ca: 9, cb: 3 },
+      { a: 'Gündüz Fotosu', b: 'Gece Fotosu', ca: 7, cb: 1 },
+      { a: 'Büyük Harf', b: 'Küçük Harf', ca: 10, cb: 4 },
+      { a: 'Güneşli Hava', b: 'Yağmurlu Hava', ca: 8, cb: 2 }
+    ];
+    let bState = { a: '', b: '', ca: 8, cb: 2 };
+    function loadBiasLevel(lvl) {
+      const t = biasThemes[(lvl - 1) % biasThemes.length];
+      bState = { ...t };
+      document.getElementById('biasDesc').textContent = `Seviye ${lvl}: Model önyargılı olmasın! İki grubu birbirine eşitle (%45-%55 arası denge).`;
+      document.getElementById('biasLabelA').textContent = bState.a;
+      document.getElementById('biasLabelB').textContent = bState.b;
+      document.getElementById('biasBtnA').textContent = `+1 ${bState.a}`;
+      document.getElementById('biasBtnB').textContent = `+1 ${bState.b}`;
+      renderBiasUI();
+    }
+    function renderBiasUI() {
+      const tot = bState.ca + bState.cb;
+      const pa = Math.round((bState.ca / tot) * 100);
+      const pb = 100 - pa;
+      document.getElementById('biasCountA').textContent = bState.ca;
+      document.getElementById('biasCountB').textContent = bState.cb;
+      document.getElementById('biasBarA').style.width = `${pa}%`;
+      document.getElementById('biasBarB').style.width = `${pb}%`;
+      document.getElementById('biasBalancePct').textContent = `${Math.min(pa, pb)}% / ${Math.max(pa, pb)}%`;
+    }
+    function addBiasSample(grp) {
+      sfxClick();
+      if (grp === 'A') bState.ca++; else bState.cb++;
+      renderBiasUI();
+    }
+    function checkBiasBalance() {
+      const tot = bState.ca + bState.cb;
+      const pa = (bState.ca / tot) * 100;
+      if (pa >= 45 && pa <= 55) { showToast('Harika! Veri seti artık adil ve dengeli.', true); completeLevel('bias', currentLevel); }
+      else { sfxError(); showToast('Hâlâ dengesiz! Az olan gruba veri ekle.', false); }
+    }
+
+    /* ==================== 21. OYUN 18: PROMPT MÜHENDİSİ ==================== */
+    const promptLevels = [
+      { goal: 'Bir ortaokul öğrencisine fotosentezi anlatan prompt yaz.', opts: ['Sen bir fen öğretmenisin', 'fotosentezi', 'örneklerle basitçe anlat', 'çok kötü yaz', 'anlamsız şeyler söyle'], good: ['Sen bir fen öğretmenisin', 'fotosentezi', 'örneklerle basitçe anlat'] },
+      { goal: 'Python ile hesap makinesi kodu isteyen net bir prompt kur.', opts: ['Python dilinde', 'iki sayıyı toplayan', 'açıklamalı fonksiyon yaz', 'yemek tarifi ver', 'kodu sil'], good: ['Python dilinde', 'iki sayıyı toplayan', 'açıklamalı fonksiyon yaz'] },
+      { goal: 'Sürdürülebilir tarım hakkında kısa bir sunum özeti iste.', opts: ['5 maddelik', 'akıllı tarım avantajlarını', 'öğrenciler için özetle', 'karışık anlat', 'hiç yazma'], good: ['5 maddelik', 'akıllı tarım avantajlarını', 'öğrenciler için özetle'] }
+    ];
+    let pSelected = [];
+    let pCfg = promptLevels[0];
+    function loadPromptLevel(lvl) {
+      pCfg = promptLevels[(lvl - 1) % promptLevels.length];
+      pSelected = [];
+      document.getElementById('promptGoal').textContent = `Seviye ${lvl}: ${pCfg.goal}`;
+      document.getElementById('promptScore').textContent = '0';
+      document.getElementById('promptOptions').innerHTML = pCfg.opts.map(o => `<button onclick="pickPromptPart('${o}')" class="sb-btn px-4 rounded-2xl bg-slate-800 border-2 border-sky-400/60 text-white font-bold">${o}</button>`).join('');
+      renderPromptBuilt();
+    }
+    function pickPromptPart(txt) {
+      if (pSelected.includes(txt)) return;
+      sfxClick();
+      pSelected.push(txt);
+      renderPromptBuilt();
+    }
+    function resetPromptBuilt() { sfxClick(); pSelected = []; renderPromptBuilt(); }
+    function renderPromptBuilt() {
+      const box = document.getElementById('promptBuilt');
+      box.innerHTML = pSelected.length ? pSelected.map(s => `<span class="px-3 py-1.5 rounded-xl bg-sky-500 text-slate-950 font-extrabold">${s}</span>`).join(' ') : '<span class="text-slate-500 font-bold">Aşağıdaki bloklara dokunarak net bir prompt oluştur...</span>';
+      const hits = pSelected.filter(x => pCfg.good.includes(x)).length;
+      const bads = pSelected.filter(x => !pCfg.good.includes(x)).length;
+      document.getElementById('promptScore').textContent = Math.max(0, Math.round((hits / pCfg.good.length) * 100) - bads * 30);
+    }
+    function checkPromptEngineer() {
+      const score = parseInt(document.getElementById('promptScore').textContent, 10);
+      if (score === 100) { showToast('Mükemmel Prompt! AI tam istediğin sonucu verdi.', true); completeLevel('prompt', currentLevel); }
+      else { sfxError(); showToast('Prompt skoru 100 olmalı! Gereksiz blokları çıkar.', false); }
+    }
+
+    /* ==================== 22. OYUN 19: PEKİŞTİRMELİ ÖĞRENME (RL) ==================== */
+    let rlBot = { x: 0, y: 0 };
+    let rlScore = 0;
+    let rlRewards = [];
+    let rlPenalties = [];
+    function loadRlLevel(lvl) {
+      rlBot = { x: 0, y: 0 };
+      rlScore = 0;
+      rlRewards = ['1,0', '2,2', '3,3', '4,1'].slice(0, Math.min(4, 2 + Math.floor(lvl / 3)));
+      rlPenalties = ['0,2', '2,1', '3,2', '1,4'].slice(0, Math.min(4, 1 + Math.floor(lvl / 2)));
+      document.getElementById('rlDesc').textContent = `Seviye ${lvl}: Altın ödülleri (+10) topla, kırmızı cezalardan (-10) kaç ve bayrağa ulaş!`;
+      renderRlGrid();
+    }
+    function renderRlGrid() {
+      document.getElementById('rlRewardVal').textContent = rlScore;
+      let html = '';
+      for (let y = 0; y < 5; y++) {
+        for (let x = 0; x < 5; x++) {
+          const k = `${x},${y}`;
+          let st = 'bg-slate-900 border-slate-700', ic = '';
+          if (rlRewards.includes(k)) { st = 'bg-amber-500/20 border-amber-400'; ic = '<i class="fa-solid fa-coins text-amber-300 text-xl"></i>'; }
+          if (rlPenalties.includes(k)) { st = 'bg-rose-500/20 border-rose-400'; ic = '<i class="fa-solid fa-skull-crossbones text-rose-400 text-xl"></i>'; }
+          if (x === 4 && y === 4) { st = 'bg-emerald-500/25 border-emerald-400'; ic = '<i class="fa-solid fa-flag-checkered text-emerald-300 text-xl"></i>'; }
+          if (rlBot.x === x && rlBot.y === y) ic = '<div class="w-10 h-10 rounded-full bg-emerald-400 text-slate-950 flex items-center justify-center"><i class="fa-solid fa-robot"></i></div>';
+          html += `<div class="w-14 h-14 rounded-2xl border-2 ${st} flex items-center justify-center">${ic}</div>`;
+        }
+      }
+      document.getElementById('rlGrid').innerHTML = html;
+    }
+    function moveRlAgent(dx, dy) {
+      const nx = Math.max(0, Math.min(4, rlBot.x + dx));
+      const ny = Math.max(0, Math.min(4, rlBot.y + dy));
+      rlBot = { x: nx, y: ny };
+      const k = `${nx},${ny}`;
+      if (rlRewards.includes(k)) { rlRewards = rlRewards.filter(r => r !== k); rlScore += 10; playTone(720, 'sine', 0.12); }
+      else if (rlPenalties.includes(k)) { rlScore -= 10; sfxError(); showToast('Ceza karesi! -10 puan', false); }
+      else sfxClick();
+      renderRlGrid();
+      if (nx === 4 && ny === 4) {
+        if (rlScore >= 10) { showToast(`Ajan öğrendi! Toplam ödül: ${rlScore}`, true); completeLevel('rl', currentLevel); }
+        else { sfxError(); showToast('Önce en az +10 ödül topla!', false); }
+      }
+    }
+
+    /* ==================== 23. OYUN 20: TOKEN & OLASILIK TAHMİNCİSİ ==================== */
+    const tokenBank = [
+      { p: 'Türkiye\'nin başkenti', opts: [{ w: 'Ankara\'dır', pct: 94 }, { w: 'Elmadır', pct: 4 }, { w: 'Mavidir', pct: 2 }], ans: 'Ankara\'dır' },
+      { p: 'Yapay zeka büyük miktarda veriyle', opts: [{ w: 'eğitilir', pct: 89 }, { w: 'sulandırılır', pct: 7 }, { w: 'ütülenir', pct: 4 }], ans: 'eğitilir' },
+      { p: 'Güneş sabahları doğudan', opts: [{ w: 'doğar', pct: 96 }, { w: 'yüzer', pct: 3 }, { w: 'uyur', pct: 1 }], ans: 'doğar' },
+      { p: 'Bitkiler fotosentez yaparken ışık ve', opts: [{ w: 'su', pct: 91 }, { w: 'plastik', pct: 6 }, { w: 'demir', pct: 3 }], ans: 'su' },
+      { p: 'Robotlar çevresini algılamak için', opts: [{ w: 'sensör', pct: 92 }, { w: 'yastık', pct: 5 }, { w: 'şemsiye', pct: 3 }], ans: 'sensör' }
+    ];
+    let tkAns = '';
+    function loadTokenLevel(lvl) {
+      const t = tokenBank[(lvl - 1) % tokenBank.length];
+      tkAns = t.ans;
+      document.getElementById('tokenDesc').textContent = `Seviye ${lvl}: Olasılık dağılımına bakarak en yüksek olasılıklı sonraki tokeni seç!`;
+      document.getElementById('tokenPromptText').textContent = t.p;
+      document.getElementById('tokenOptions').innerHTML = t.opts.map(o => `
+        <button onclick="checkToken('${o.w}')" class="sb-btn w-full rounded-2xl bg-slate-900 hover:bg-fuchsia-500/20 border-2 border-fuchsia-400/60 p-4 text-left space-y-2">
+          <div class="flex justify-between font-display font-bold text-lg text-white"><span>${o.w}</span><span class="text-fuchsia-300">%${o.pct}</span></div>
+          <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-fuchsia-500 to-cyan-400" style="width:${o.pct}%"></div></div>
+        </button>
+      `).join('');
+    }
+    function checkToken(w) {
+      if (w === tkAns) { showToast('En olası token doğru tahmin edildi!', true); completeLevel('token', currentLevel); }
+      else { sfxError(); showToast('Düşük olasılıklı token seçildi!', false); }
+    }
+
+    /* ==================== 24. TAKIM YARIŞI (KARIŞIK MÜFREDAT) ==================== */
+    const tbQuestionPool = [
+      { cat: 'Robotik', q: 'Bir robotun önündeki engelin mesafesini ölçmek için hangi sensör kullanılır?', opts: ['Ultrasonik Sensör', 'Ses Sensörü', 'Gaz Sensörü', 'Işık Sensörü'], ans: 'Ultrasonik Sensör' },
+      { cat: 'Kodlama', q: 'İkili (Binary) kod sisteminde bilgisayarlar verileri hangi iki rakamla temsil eder?', opts: ['0 ve 1', '1 ve 2', '0 ve 9', 'A ve B'], ans: '0 ve 1' },
+      { cat: 'Fizik', q: 'Buzlu bir zeminde robotun kaymadan durması için hangi tekerlek tipi en uygundur?', opts: ['Çivili Tekerlek', 'Düz Yarış Tekerleği', 'Tekerleksiz', 'Cam Tekerlek'], ans: 'Çivili Tekerlek' },
+      { cat: 'Enerji', q: 'Güneş panellerinden en yüksek verimi almak için panel güneşe göre nasıl konumlanmalıdır?', opts: ['Güneş ışığına dik açıyla', 'Güneşe ters yönde', 'Tamamen kapalıyken', 'Gölgeye çevrilerek'], ans: 'Güneş ışığına dik açıyla' },
+      { cat: 'Yapay Zeka', q: 'Bir yapay zeka modeline eksik veya tek tip veri verilirse ne oluşur?', opts: ['Veri önyargısı (Bias)', 'Süper hız', 'Tam adalet', 'Sıfır hata'], ans: 'Veri önyargısı (Bias)' },
+      { cat: 'Yapay Zeka', q: 'Pekiştirmeli Öğrenmede (RL) yapay zeka ajanı en iyi rotayı nasıl öğrenir?', opts: ['Ödül ve ceza puanlarıyla', 'Rastgele uyuyarak', 'Veri silerek', 'Sadece renk bakarak'], ans: 'Ödül ve ceza puanlarıyla' },
+      { cat: 'LLM / Yapay Zeka', q: 'Büyük Dil Modelleri (ChatGPT vb.) cümleleri nasıl üretir?', opts: ['En olası sonraki tokeni tahmin ederek', 'Sözlükten rastgele seçerek', 'Sadece tek cümle ezberleyerek', 'Rastgele harf atarak'], ans: 'En olası sonraki tokeni tahmin ederek' },
+      { cat: 'Kuantum', q: 'Kuantum bilgisayarlarda klasik bitlerden farklı olarak kullanılan temel birim nedir?', opts: ['Kübit (Qubit)', 'Piksel', 'Bayt', 'Direnç'], ans: 'Kübit (Qubit)' },
+      { cat: 'IoT & Tarım', q: 'Akıllı serada toprak nemi düştüğünde otomatik çalışan cihaz hangisidir?', opts: ['Su Pompası', 'Büyüme Işığı', 'Rüzgar Gülü', 'Hoparlör'], ans: 'Su Pompası' },
+      { cat: 'Mühendislik', q: 'Bir elektrik devresinde LED ampulün yanması için pilden gelen yol nasıl olmalıdır?', opts: ['Kesintisiz ve kapalı', 'Ortadan kopuk', 'Pilsiz', 'Yalıtkanla örtülü'], ans: 'Kesintisiz ve kapalı' },
+      { cat: 'Yapay Zeka', q: 'Bir yapay sinir ağında girdilerin önem derecesini belirleyen değer nedir?', opts: ['Ağırlık (Weight)', 'Ekran parlaklığı', 'Kablo rengi', 'Ses düzeyi'], ans: 'Ağırlık (Weight)' },
+      { cat: 'Robotik', q: 'Birbirine temas ederek dönen iki dişli çark nasıl döner?', opts: ['Zıt yönlerde', 'Aynı yönde', 'Dönmezler', 'Sadece ileri giderler'], ans: 'Zıt yönlerde' }
+    ];
+
+    let tbQuestions = [];
+    let tbIdx = 0;
+    let tbTurn = 'A';
+    let tbScoreA = 0;
+    let tbScoreB = 0;
+    let tbLocked = false;
+
+    function openTeamBattle() {
+      sfxClick();
+      stopAllTimers();
+      activeGameId = null;
+      document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('gameWrapper').classList.add('hidden');
+      document.getElementById('homeBtn').classList.remove('hidden');
+      document.getElementById('teamBattleView').classList.remove('hidden');
+
+      tbQuestions = [...tbQuestionPool].sort(() => Math.random() - 0.5).slice(0, 10);
+      tbIdx = 0;
+      tbTurn = 'A';
+      tbScoreA = 0;
+      tbScoreB = 0;
+      tbLocked = false;
+      document.getElementById('tbScoreA').textContent = '0';
+      document.getElementById('tbScoreB').textContent = '0';
+      document.getElementById('tbQTotal').textContent = tbQuestions.length;
+      document.getElementById('tbQuestionBox').classList.remove('hidden');
+      document.getElementById('tbResultBox').classList.add('hidden');
+      renderTeamBattleQuestion();
+    }
+
+    function renderTeamBattleQuestion() {
+      const item = tbQuestions[tbIdx];
+      tbLocked = false;
+      document.getElementById('tbQNum').textContent = tbIdx + 1;
+      document.getElementById('tbCatBadge').textContent = item.cat;
+      document.getElementById('tbQuestionText').textContent = item.q;
+
+      const isA = tbTurn === 'A';
+      document.getElementById('tbTurnBadge').textContent = isA ? 'Sıra: Takım Alfa' : 'Sıra: Takım Beta';
+      document.getElementById('tbTurnBadge').className = isA
+        ? 'px-4 py-1.5 rounded-full bg-cyan-400 text-slate-950 font-display font-bold text-sm'
+        : 'px-4 py-1.5 rounded-full bg-rose-400 text-slate-950 font-display font-bold text-sm';
+      document.getElementById('tbCardA').className = `bg-slate-950 rounded-3xl p-5 border-4 ${isA ? 'border-cyan-400 scale-[1.02]' : 'border-slate-700 opacity-75'} flex items-center justify-between transition-all`;
+      document.getElementById('tbCardB').className = `bg-slate-950 rounded-3xl p-5 border-4 ${!isA ? 'border-rose-400 scale-[1.02]' : 'border-slate-700 opacity-75'} flex items-center justify-between transition-all`;
+
+      const shuffledOpts = [...item.opts].sort(() => Math.random() - 0.5);
+      document.getElementById('tbOptionsGrid').innerHTML = shuffledOpts.map(opt => `
+        <button onclick="answerTeamBattle(this, '${opt.replace(/'/g, "\\'")}')" class="sb-btn rounded-2xl bg-slate-900 hover:bg-slate-800 border-2 border-slate-600 hover:border-amber-400 text-white font-display font-bold text-lg p-4">
+          ${opt}
+        </button>
+      `).join('');
+    }
+
+    function answerTeamBattle(btn, choice) {
+      if (tbLocked) return;
+      tbLocked = true;
+      const item = tbQuestions[tbIdx];
+      const ok = choice === item.ans;
+      if (ok) {
+        btn.className = 'sb-btn rounded-2xl bg-emerald-500 border-2 border-white text-slate-950 font-display font-bold text-lg p-4';
+        if (tbTurn === 'A') { tbScoreA += 10; document.getElementById('tbScoreA').textContent = tbScoreA; }
+        else { tbScoreB += 10; document.getElementById('tbScoreB').textContent = tbScoreB; }
+        playTone(700, 'sine', 0.16);
+        showToast(`${tbTurn === 'A' ? 'Takım Alfa' : 'Takım Beta'} +10 puan kazandı!`, true);
+      } else {
+        btn.className = 'sb-btn rounded-2xl bg-rose-600 border-2 border-rose-300 text-white font-display font-bold text-lg p-4';
+        sfxError();
+        showToast(`Yanlış! Doğru cevap: ${item.ans}`, false);
+      }
+
+      setTimeout(() => {
+        tbIdx++;
+        if (tbIdx < tbQuestions.length) {
+          tbTurn = tbTurn === 'A' ? 'B' : 'A';
+          renderTeamBattleQuestion();
+        } else {
+          document.getElementById('tbQuestionBox').classList.add('hidden');
+          document.getElementById('tbResultBox').classList.remove('hidden');
+          const winner = tbScoreA > tbScoreB ? '🏆 Kazanan: Takım Alfa!' : (tbScoreB > tbScoreA ? '🏆 Kazanan: Takım Beta!' : '🤝 Berabere!');
+          document.getElementById('tbWinnerText').textContent = winner;
+          document.getElementById('tbFinalScoreText').textContent = `Takım Alfa: ${tbScoreA} puan — Takım Beta: ${tbScoreB} puan`;
+          sfxSuccess();
+        }
+      }, 1100);
     }
 
     window.onload = function () {
